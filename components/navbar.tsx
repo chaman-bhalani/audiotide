@@ -1,17 +1,18 @@
-"use client"
+"use client";
 
-import { Search, Home, Download, ArrowLeft, Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Search, Home, Download, ArrowLeft, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Logo from "@/components/logo";
 
 interface NavbarProps {
-  onNavigateToPlayer?: () => void
-  onNavigateToHome?: () => void
-  showBackButton?: boolean
-  currentView?: "home" | "player"
-  onToggleSidebar?: () => void
-  showSidebarToggle?: boolean
-  sidebarVisible?: boolean
+  onNavigateToPlayer?: () => void;
+  onNavigateToHome?: () => void;
+  showBackButton?: boolean;
+  currentView?: "home" | "player";
+  onToggleSidebar?: () => void;
+  showSidebarToggle?: boolean;
+  sidebarVisible?: boolean;
 }
 
 export function Navbar({
@@ -36,7 +37,11 @@ export function Navbar({
               className="text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all duration-200"
               title={sidebarVisible ? "Hide sidebar" : "Show sidebar"}
             >
-              {sidebarVisible ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {sidebarVisible ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </Button>
           )}
           {showBackButton && (
@@ -50,10 +55,9 @@ export function Navbar({
             </Button>
           )}
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">M</span>
-            </div>
-            <span className="text-white font-bold text-xl">MusicApp</span>
+            <span>
+              <Logo />
+            </span>
           </div>
         </div>
 
@@ -112,5 +116,5 @@ export function Navbar({
         </div>
       </div>
     </nav>
-  )
+  );
 }
